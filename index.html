@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Placas - Condomínio</title>
+    <style>
+        /* Estilos Gerais */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000; /* Fundo Preto */
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        /* Input de Busca */
+        #searchBar {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: 2px solid #333;
+            background-color: #111;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #searchBar:focus {
+            border-color: #007bff;
+        }
+
+        /* Lista de Resultados */
+        #resultList {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .veiculo-card {
+            background-color: #1a1a1a;
+            border-left: 5px solid #007bff;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .placa {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #fff;
+        }
+
+        .bloco {
+            color: #aaa;
+        }
+
+        /* Logo LGPD no canto inferior esquerdo */
+        .lgpd-footer {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.7;
+        }
+
+        .lgpd-logo {
+            width: 40px;
+            height: 40px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 10px;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .lgpd-text {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* Responsividade para Celular */
+        @media (max-width: 480px) {
+            h1 { font-size: 24px; }
+            #searchBar { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Consulta de Veículos</h1>
+        <input type="text" id="searchBar" placeholder="Digite a placa..." onkeyup="buscarPlaca()">
+        
+        <ul id="resultList">
+            </ul>
+    </div>
+
+    <div class="lgpd-footer">
+        <div class="lgpd-logo">LGPD<br>SAFE</div>
+        <div class="lgpd-text">Dados protegidos<br>conforme a Lei 13.709</div>
+    </div>
+
+    <script>
+        // Base de dados fornecida
+        const veiculos = [
+            { placa: "TES123", local: "Bloco 01/12" },
+            { placa: "TES456", local: "Bloco 02/53" },
+            { placa: "TES789", local: "Bloco 03/91" },
+            { placa: "TES0000", local: "Bloco 4/123" }
+        ];
+
+        function buscarPlaca() {
+            const input = document.getElementById('searchBar').value.toUpperCase();
+            const list = document.getElementById('resultList');
+            list.innerHTML = ''; // Limpa a lista anterior
+
+            if (input.length > 0) {
+                const filtrados = veiculos.filter(v => v.placa.includes(input));
+
+                filtrados.forEach(v => {
+                    const li = document.createElement('li');
+                    li.className = 'veiculo-card';
+                    li.innerHTML = `
+                        <span class="placa">${v.placa}</span>
+                        <span class="bloco">${v.local}</span>
+                    `;
+                    list.appendChild(li);
+                });
+
+                if (filtrados.length === 0) {
+                    list.innerHTML = '<p style="color: #666;">Nenhum veículo encontrado.</p>';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
